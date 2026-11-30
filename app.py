@@ -32,7 +32,7 @@ if submit_button and user_input.strip():
     try:
         # Show user message
         # Show thinking spinner while backend processes
-        with st.spinner("Agent is Thinking...."):
+        with st.spinner("🌍 Travel planning in progress...."):
             payload = {"question" : user_input}
             response = requests.post(f"{BASE_URL}/query", json=payload)
 
@@ -48,7 +48,7 @@ if submit_button and user_input.strip():
             if is_refusal:
                 st.info(answer) # plain message, no header or footer
             else:
-                markdown_content = f"""# ✈️ AI Travel Plan
+                markdown_content = f"""# 🌴 AI Travel Plan
 
                 # **Generated:** {datetime.now().strftime('%Y-%m-%d at %H:%M')}
                 # **Created by:** RMT's Travel Agent

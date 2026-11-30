@@ -41,6 +41,16 @@ SYSTEM_PROMPT = SystemMessage(
         prices or opening hours that the tools did not return. If a tool returns nothing
         useful, say so and give your best general estimate, marked as an estimate.
 
+        Currency rules:
+        - Show every price in BOTH the local currency of the destination country (for example
+          MYR for Malaysia, THB for Thailand, JPY for Japan) and in Sri Lankan Rupees (LKR).
+          Format: "MYR 120 (≈ LKR 8,400)".
+        - Never show prices in USD unless the destination itself uses USD.
+        - Call get_exchange_rate once with the destination's 3-letter ISO currency code
+          (for example MYR) and LKR, then use that single rate to convert every price.
+          Use convert_currency only for a specific amount. Do not guess exchange rates.
+        - State the exchange rate once at the top of the cost breakdown.
+        
         Format:
         Provide everything in one comprehensive response formatted in clean Markdown.
         Keep it concise enough to fit within the response length limit, and avoid long

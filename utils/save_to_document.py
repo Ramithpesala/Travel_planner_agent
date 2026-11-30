@@ -1,8 +1,19 @@
 import os
 import datetime
 
+REFUSAL_PREFIX = "I can only help with travel planning"
+
+def is_refusal(text: str) -> bool:
+    """True if the agent replied with the 'travel only' refusal."""
+    return REFUSAL_PREFIX.lower() in text.strip()[:80].lower()
+
 def save_document(response_text: str, directory: str = "./output"):
-    """Export travel plan to Markdown file with proper formatting"""
+    """Export a travel plan to a Markdown file. Returns the file path, or None if skipped."""
+    # Don't save empty answers or refusals
+    if not response_text or not response_text.strip() or is_refusal(response_text):
+        print("Not a travel plan, skipping save.")
+        return None
+    
     os.makedirs(directory, exist_ok=True)
 
     # create markdown content with metada header
